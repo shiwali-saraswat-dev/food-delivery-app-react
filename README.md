@@ -4,6 +4,25 @@ A Swiggy-style food ordering web app built with **React 19**, bundled with **Par
 
 > This project is built iteratively and publicly through pull requests. Check the [Pull Requests](https://github.com/shiwali-saraswat-dev/food-delivery-app-react/pulls?q=is%3Apr) tab to see how it progressed from a single-file prototype to a fully componentized app.
 
+## ✅ Project Status
+
+**Complete for the course scope.** Every module covered in the food delivery app of the Namaste React course is implemented. Further work on this repo is optional polish only.
+| Module | Status |
+| --- | --- |
+| Componentized UI, props and Parcel setup | ✅ Done |
+| Hooks (`useState`, `useEffect`, `useMemo`, `useContext`) | ✅ Done |
+| Custom hooks (`useRestaurantMenu`, `useRestaurantFilters`, `useOnlineStatus`) | ✅ Done |
+| Live API data, shimmer UI, search and filters | ✅ Done |
+| Routing with React Router (nested layout, dynamic params, error page) | ✅ Done |
+| Lazy loading / code splitting with `Suspense` | ✅ Done |
+| Higher-order component (`withPromotedLabel`) | ✅ Done |
+| Accordion menu (`RestaurantCategory`) | ✅ Done |
+| Context API (`UserContext`) | ✅ Done |
+| Redux Toolkit cart (add, quantity, remove, clear, header badge) | ✅ Done |
+| Offline handling | ✅ Done |
+
+Intentionally left out: real authentication, checkout and order tracking. This project focuses on front-end fundamentals (components, routing, hooks and state management), so login is a UI toggle and the cart stops at the cart page.
+
 ## 🚀 Features
 
 ### Browsing
@@ -88,7 +107,9 @@ npm run build
 
 Output goes to the `dist/` folder.
 
-> **Note:** Restaurant and menu data come from Swiggy's public web APIs, which can block browser requests from other origins (CORS) or return empty responses. If the menu API fails, the menu page automatically falls back to the bundled mock menu. The home and category pages need a working listing API response.
+### Live data and CORS
+
+Restaurant and menu data come from Swiggy's unofficial web APIs, which block browser requests from other origins (CORS). For local development I use a CORS-unblocking Chrome extension, so the live data only loads on a browser with that extension enabled. Without it, the menu page falls back to the bundled mock menu.
 
 ## 📁 Project Structure
 
@@ -161,7 +182,7 @@ Some PRs (e.g. `explore/props-patterns`) intentionally document a comparison of 
 
 ## 📌 Roadmap
 
-**Done**
+**Completed (course scope)**
 - [x] Static UI and componentized architecture
 - [x] Live API data with shimmer loading states
 - [x] Client-side routing (home, category, menu, cart, profile, about, contact, error page)
@@ -171,15 +192,18 @@ Some PRs (e.g. `explore/props-patterns`) intentionally document a comparison of 
 - [x] Lazy loading and offline handling
 - [x] Mock-menu fallback when the menu API fails
 
-**Planned**
-- [ ] Real authentication (login is a UI toggle for now)
-- [ ] Cart bill summary (item total, taxes, delivery fee)
-- [ ] Checkout flow
-- [ ] Order tracking and order history
-- [ ] Persist the cart (e.g. `localStorage`)
-- [ ] Dynamic user location (coordinates are currently hardcoded)
-- [ ] Replace hotlinked third-party images with local, license-safe assets
+**Out of scope for this project**
+- Real authentication, checkout, order tracking and order history (will be demonstrated in the Library Management React app)
+- Cart persistence, bill summary and dynamic user location (optional polish)
 
 ## 📄 License
 
 MIT
+
+## 🙏 Acknowledgements
+
+Built while following the food delivery app from the Namaste React course. The structure and concepts come from the course, and I extended it with my own features and design, including category pages, dish search with veg/non-veg and bestseller filters, a quantity stepper in the cart, an offline screen, and a retry and mock-data fallback for the menu API.
+
+---
+
+Built by [@shiwali-saraswat-dev](https://github.com/shiwali-saraswat-dev)
